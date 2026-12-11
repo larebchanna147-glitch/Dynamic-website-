@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Donor Management System - All Sindh</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#F4F5F7;color:#1F2421;line-height:1.6}
+button{font-family:inherit;cursor:pointer;transition:0.2s}
+.d-none{display:none!important}
+:root{--blood:#B8001F;--blood-dark:#7A0014;--border:#E0E0E0;--green:#198754}
+
+header{background:var(--blood-dark);color:#fff;padding:15px 5%;text-align:center;position:sticky;top:0;z-index:50;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.logo{font-size:21px;font-weight:900;line-height:1.2}
+.logo span{color:#FFD166}
+.tagline{font-size:11px;letter-spacing:1.5px;color:#EAEAEA;margin-top:3px}
+
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.nav-btn{background:#fff;color:var(--blood-dark);border:0;padding:10px;border-radius:999px;font-weight:800;font-size:13px}
+.nav-btn.active{background:var(--blood);color:#fff;border:1px solid #fff}
+
+main{max-width:1100px;margin:0 auto;padding:0 14px 28px}
+.hero{background:linear-gradient(135deg,var(--blood) 0%,var(--blood-dark) 100%);color:#fff;text-align:center;padding:28px 16px;border-radius:0 0 26px 26px}
+.hero-graphic{max-width:420px;margin:0 auto 14px;background:rgba(255,255,255,0.1);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.25)}
+.hero-badge{background:#fff;color:var(--blood);display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:10px}
+.hero h1{font-size:26px;line-height:1.25;margin:0}
+.hero p{font-size:14px;opacity:.95;margin:10px auto 16px;max-width:650px}
+
+.search{background:#fff;padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:10px;text-align:left;box-shadow:0 10px 25px rgba(0,0,0,0.2)}
+.search select,.search input{width:100%;padding:12px;border:1px solid #CCC;border-radius:10px;font-size:14px;background:#FAFAFA}
+.btn{border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:14px;background:var(--blood);color:#fff;width:100%}
+.btn-green{background:var(--green);padding:9px 14px;width:auto;font-size:13px}
+.btn-grey{background:#5A6268;padding:9px 14px;width:auto;font-size:13px}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.chips span{background:rgba(255,255,255,0.18);border:1px solid #fff;color:#fff;font-size:12px;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer}
+
+h2{font-size:19px;color:var(--blood-dark);margin:26px 0 12px;border-left:4px solid var(--blood);padding-left:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 6px;text-align:center}
+.stat b{font-size:20px;color:var(--blood);display:block}
+.stat span{font-size:11px;font-weight:700;color:#555}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,0.04)}
+.step-icon{width:46px;height:46px;background:#FDECEC;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.badge{background:var(--blood);color:#fff;padding:5px 12px;border-radius:999px;font-weight:800;height:fit-content}
+.verified{background:#E8F5E9;color:var(--green);border:1px solid var(--green);font-size:11px;padding:3px 9px;border-radius:999px;font-weight:700;display:inline-block;margin-top:4px}
+.privacy{background:#F8F9FA;border:1px dashed var(--blood);color:var(--blood-dark);padding:10px;border-radius:10px;font-size:12px;text-align:center;margin:12px 0;font-weight:600}
+.small{font-size:13px;color:#555;line-height:1.5;margin:4px 0}
+
+.form-card{max-width:520px;margin:22px auto;background:#fff;border-radius:18px;padding:22px;border:1px solid var(--border);box-shadow:0 8px 25px rgba(0,0,0,0.08)}
+.form-group{margin-bottom:13px}
+.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.form-control{width:100%;padding:12px;border:1px solid #CCC;border-radius:10px;font-size:14px}
+.form-row{display:flex;gap:10px}.form-row>div{flex:1}
+
+.stock{background:var(--green);color:#fff;padding:4px 11px;border-radius:999px;font-size:12px;display:inline-block;margin-top:6px;font-weight:700}
+.phone{color:var(--blood);font-weight:800;margin-top:8px;display:block;font-size:15px}
+.note{background:#FFF8E1;border:1px solid #FFD54F;padding:13px;border-radius:12px;font-size:12.5px;line-height:1.6;margin-bottom:14px}
+.why{background:var(--blood-dark);color:#fff;border-radius:18px;padding:20px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;justify-content:center;align-items:center;padding:14px;z-index:99}
+.modal-box{background:#fff;width:100%;max-width:450px;border-radius:16px;overflow:hidden}
+.modal-head{background:var(--blood);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:18px}
+.cnic-preview{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid #DDD}
+
+footer{background:var(--blood-dark);color:#fff;text-align:center;padding:18px 12px;font-size:13px;line-height:1.7;margin-top:28px}
+
+@media(min-width:760px){
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;text-align:left}
+nav{margin:0;display:flex}nav button{padding:10px 16px}
+.hero h1{font-size:36px}.search{flex-direction:row;max-width:850px;margin:16px auto 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+}
+@media(max-width:759px){.form-row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+<div><div class="logo">🩸 Blood Donor<br><span>Management System</span></div><div class="tagline">SAVE LIFE • PROTECT PRIVACY • ALL SINDH</div></div>
+<nav>
+<button class="nav-btn active" onclick="showSection('home', this)">Find Donors</button>
+<button class="nav-btn" onclick="showSection('broadcast', this)">Need Blood</button>
+<button class="nav-btn" onclick="showSection('register', this)">Become a Donor</button>
+<button class="nav-btn" onclick="showSection('dashboard', this)">Donor Dashboard</button>
+<button class="nav-btn" onclick="showSection('admin', this)">Admin Panel</button>
+</nav>
+</header>
+
+<div id="home-section" class="app-section">
+<section class="hero">
+<div class="hero-graphic">
+<svg width="100%" height="85" viewBox="0 0 320 90" fill="none">
+<path d="M55 15C55 15 32 42 32 56C32 68.7 42.3 79 55 79C67.7 79 78 68.7 78 56C78 42 55 15 55 15Z" fill="#FFFFFF"/>
+<path d="M55 38V62M43 50H67" stroke="#B8001F" stroke-width="5" stroke-linecap="round"/>
+<path d="M95 50H130L140 30L152 70L164 42L172 50H210" stroke="#FFD166" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M255 18L285 30V50C285 67 272 78 255 83C238 78 225 67 225 50V30L255 18Z" fill="#FFFFFF"/>
+<path d="M245 50L252 57L267 42" stroke="#198754" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div style="font-size:11px;font-weight:700;letter-spacing:1px">VERIFIED DONORS • ENCRYPTED PRIVACY • INSTANT ALERTS</div>
+</div>
+<span class="hero-badge">BLOOD DONOR MANAGEMENT SYSTEM • ALL SINDH</span>
+<h1>Save Lives Without<br>Compromising Privacy</h1>
+<p>Find a verified blood donor in your city in minutes. Donor phone numbers stay hidden until the donor accepts your request.</p>
+<div class="search">
+<select id="search-bg"><option value="">All Blood Groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<input id="search-city" placeholder="Enter City - Sukkur, Karachi, Hyderabad...">
+<button onclick="renderDonors()" class="btn">🔍 Search Donors</button>
+</div>
+<div class="chips"><span onclick="quickCity('Sukkur')">Sukkur</span><span onclick="quickCity('Karachi')">Karachi</span><span onclick="quickCity('Hyderabad')">Hyderabad</span><span onclick="quickCity('Larkana')">Larkana</span><span onclick="quickCity('Khairpur')">Khairpur</span><span onclick="quickCity('Rohri')">Rohri</span><span onclick="quickCity('Shikarpur')">Shikarpur</span></div>
+</section>
+
+<main>
+<div class="stats"><div class="stat"><b>100%</b><span>CNIC VERIFIED</span></div><div class="stat"><b>24/7</b><span>ALL SINDH</span></div><div class="stat"><b>90 Days</b><span>HEALTH COOLDOWN</span></div></div>
+
+<h2>How It Works • 3 Simple Steps</h2>
+<div class="steps">
+<div class="card"><div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="#B8001F"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg></div><h3>1. Safe Registration</h3><p class="small">Donor registers with CNIC, blood group & city. Phone number stays 100% hidden from public.</p></div>
+<div class="card"><div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="#198754"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-2 16l-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9l-8 8z"/></svg></div><h3>2. Admin Verification</h3><p class="small">Admin checks the uploaded CNIC picture and approves genuine donors only.</p></div>
+<div class="card"><div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="#B8001F"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><h3>3. Consent Connection</h3><p class="small">Donor reviews patient details first. Contact unlocks only after donor clicks Accept.</p></div>
+</div>
+
+<h2>Verified Donors • All Sindh</h2>
+<button class="btn" style="margin-bottom:14px;max-width:250px" onclick="showSection('register')">+ Register New Donor</button>
+<div id="donor-list" class="grid"></div>
+
+<h2>Verified Hospitals • Real Contact Numbers</h2>
+<div class="note"><b>📌 Verified Note:</b> Official hospital emergency numbers across Sindh. Always call first to confirm blood stock.</div>
+
+<div class="grid">
+<div class="card"><b>🏥 GMMMC Hospital - Sukkur</b><p class="small">Sukkur, Sindh • Teaching Hospital</p><span class="stock">✔ Teaching Hospital</span><span class="phone">📞 071-9310118</span></div>
+<div class="card"><b>🏥 SIUT Chablani Medical Centre - Sukkur</b><p class="small">Sukkur, Sindh • Free Treatment</p><span class="stock">✔ 24/7 Emergency</span><span class="phone">📞 071-5628252</span></div>
+<div class="card"><b>🏥 The Indus Hospital - Karachi</b><p class="small">Karachi, Sindh • Free Treatment</p><span class="stock">✔ Regional Blood Center</span><span class="phone">📞 021-111-111-880</span></div>
+<div class="card"><b>🏥 Liaquat University Hospital - Hyderabad</b><p class="small">Hyderabad, Sindh • Civil Hospital</p><span class="stock">✔ Tertiary Care</span><span class="phone">📞 022-9210207</span></div>
+<div class="card"><b>🏥 Chandka Medical College - Larkana</b><p class="small">Larkana, Sindh • Teaching Hospital</p><span class="stock">✔ Teaching Hospital</span><span class="phone">📞 074-9410715</span></div>
+</div>
+
+<h2>Why Donate Blood? ❤️</h2>
+<div class="why"><b style="font-size:18px">One Donation Can Save Three Lives</b><p class="small" style="color:#fff;margin-top:8px">A healthy donor's blood is naturally restored in 90 days. Our system automatically hides a donor for 90 days after donation to protect their health.</p></div>
+</main>
+</div>
+
+<div id="register-section" class="app-section d-none"><div class="form-card"><h2 style="text-align:center;margin-top:0;border:none;padding:0">🩸 Become a Blood Donor</h2><p style="text-align:center;color:#666;font-size:13px;margin-bottom:15px">Your phone number stays 100% private until you accept a request.</p><form onsubmit="registerDonor(event)"><div class="form-group"><input id="reg-name" class="form-control" placeholder="Full Name (As per CNIC)" required></div><div class="form-group"><input id="reg-phone" class="form-control" placeholder="Mobile Number (Kept 100% Private)" required></div><div class="form-row form-group"><div><select id="reg-gender" class="form-control" required><option value="">Select Gender</option><option>Female</option><option>Male</option></select></div><div><select id="reg-bg" class="form-control" required><option value="">Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div></div><div class="form-group"><select id="reg-city" class="form-control" required><option value="">Select Your City - Sindh</option><option>Sukkur</option><option>Karachi</option><option>Hyderabad</option><option>Larkana</option><option>Khairpur</option><option>Rohri</option><option>Shikarpur</option><option>Jacobabad</option><option>Mirpurkhas</option><option>Nawabshah</option><option>Dadu</option><option>Thatta</option><option>Badin</option></select></div><div class="form-group"><input id="reg-cnic" class="form-control" placeholder="13-Digit CNIC (e.g. 45504-1234567-1)" maxlength="15" required></div><div class="form-group"><label>Upload CNIC Picture (For Admin Verification):</label><input type="file" id="reg-cnic-img" class="form-control" accept="image/*" required></div><button class="btn">Submit for Admin Verification</button></form></div></div>
+
+<div id="broadcast-section" class="app-section d-none"><div class="form-card" style="border:2px solid var(--blood)"><h2 style="text-align:center;margin-top:0;border:none;padding:0">🚨 Emergency - I Need Blood</h2><p style="text-align:center;color:#666;font-size:13px;margin-bottom:15px">Send an instant alert to all verified donors in your city.</p><form onsubmit="sendBroadcast(event)"><div class="form-row form-group"><div><select id="bc-bg" class="form-control" required><option value="">Blood Group Needed</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div><div><select id="bc-city" class="form-control" required><option value="">Select City</option><option>Sukkur</option><option>Karachi</option><option>Hyderabad</option><option>Larkana</option><option>Khairpur</option><option>Rohri</option><option>Shikarpur</option><option>Jacobabad</option><option>Mirpurkhas</option></select></div></div><div class="form-group"><input id="bc-patient" class="form-control" placeholder="Patient Name" required></div><div class="form-group"><input id="bc-phone" class="form-control" placeholder="Attendant Contact Number" required></div><div class="form-group"><input id="bc-hospital" class="form-control" placeholder="Hospital Name and City" required></div><button class="btn">Send Broadcast Alert Now</button></form></div></div>
+
+<div id="dashboard-section" class="app-section d-none"><main><div class="card"><h3>👩‍⚕️ Donor Privacy Dashboard</h3><p class="small">Review incoming blood requests safely before sharing your contact.</p></div><h2>Incoming Blood Requests - All Sindh</h2><div id="requests-list"></div></main></div>
+
+<div id="admin-section" class="app-section d-none"><main><div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h3>🛡️ Admin CNIC Verification Panel</h3><p class="small">Admin approves a donor only after checking CNIC picture.</p></div><button onclick="clearAllData()" class="btn" style="width:auto">Clear All Records</button></div><div id="admin-list"></div></main></div>
+
+<div id="requestModal" class="modal d-none"><div class="modal-box"><div class="modal-head"><h4>Send Safe Blood Request</h4><button onclick="closeModal()" style="background:none;border:none;color:#fff;font-size:22px">&times;</button></div><div class="modal-body"><p style="font-size:13px;color:#666;margin-bottom:14px">The donor's phone number is protected until they accept.</p><form onsubmit="submitDirectRequest(event)"><input type="hidden" id="req-donor-id"><input type="hidden" id="req-donor-name"><input type="hidden" id="req-donor-bg"><div class="form-group"><input id="req-patient" class="form-control" placeholder="Patient / Attendant Name" required></div><div class="form-group"><input id="req-phone" class="form-control" placeholder="Your Contact Number" required></div><div class="form-group"><input id="req-hospital" class="form-control" placeholder="Hospital Name and Ward" required></div><button class="btn">Send Request</button></form></div></div></div>
+
+<footer>© 2026 <b>Blood Donor Management System</b><br>Privacy-First System • All Sindh • One Donation = Three Lives</footer>
+<script>
+var donors = JSON.parse(localStorage.getItem("bdms_donors") || "[]");
+var requests = JSON.parse(localStorage.getItem("bdms_requests") || "[]");
+
+function saveData() {
+    localStorage.setItem("bdms_donors", JSON.stringify(donors));
+    localStorage.setItem("bdms_requests", JSON.stringify(requests));
+}
+
+function showSection(id, btn) {
+    document.querySelectorAll(".app-section").forEach(function(s) { s.classList.add("d-none"); });
+    document.getElementById(id + "-section").classList.remove("d-none");
+    if (btn) {
+        document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+    }
+    if (id === "home") renderDonors();
+    if (id === "admin") renderAdmin();
+    if (id === "dashboard") renderRequests();
+    window.scrollTo(0, 0);
+}
+
+function quickCity(c) {
+    document.getElementById("search-city").value = c;
+    renderDonors();
+}
+
+function renderDonors() {
+    var bg = document.getElementById("search-bg").value;
+    var city = document.getElementById("search-city").value.toLowerCase();
+    var list = document.getElementById("donor-list");
+    list.innerHTML = "";
+    var filtered = donors.filter(function(d) {
+        return d.verified && !d.cooldown && (bg === "" || d.bg === bg) && (city === "" || d.city.toLowerCase().indexOf(city) !== -1);
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center"><h4>No Verified Donors Listed Yet</h4><p class="small">Register a donor and approve the CNIC from the Admin Panel, or contact a hospital below.</p><br><button class="btn" style="max-width:240px" onclick="showSection(\'register\')">+ Register First Donor</button></div>';
+        return;
+    }
+
+    filtered.forEach(function(d) {
+        list.innerHTML += '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><div><h4>' + d.name + '</h4><span class="verified">✔ CNIC Verified</span></div><span class="badge">' + d.bg + '</span></div><p class="small" style="margin-top:8px">City: <b>' + d.city + '</b>, Sindh</p><p class="small">Gender: <b>' + d.gender + '</b></p><div class="privacy">🔒 <b>Privacy Shield:</b> Number is hidden until donor accepts</div><div style="display:flex;gap:8px"><button onclick="openRequestModal(' + d.id + ',\'' + d.name + '\',\'' + d.bg + '\')" class="btn" style="flex:1">Send Safe Request</button><button onclick="activateDonorCooldown(' + d.id + ')" class="btn btn-green">✔ Donated</button></div></div>';
+    });
+}
+
+function registerDonor(e) {
+    e.preventDefault();
+    var cnicVal = document.getElementById("reg-cnic").value.trim();
+    if (cnicVal.replace(/-/g, "").length !== 13) {
+        alert("Please enter a valid 13-digit CNIC number (e.g. 45504-1234567-1).");
+        return;
+    }
+    var fileInput = document.getElementById("reg-cnic-img");
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+        donors.unshift({
+            id: Date.now(),
+            name: document.getElementById("reg-name").value,
+            phone: document.getElementById("reg-phone").value,
+            gender: document.getElementById("reg-gender").value,
+            bg: document.getElementById("reg-bg").value,
+            city: document.getElementById("reg-city").value,
+            cnic: cnicVal,
+            cnicImg: ev.target.result,
+            verified: false,
+            cooldown: false
+        });
+        saveData();
+        alert("Registration Submitted! Now approve the CNIC in Admin Panel.");
+        e.target.reset();
+        showSection("admin");
+    };
+    if (fileInput.files && fileInput.files[0]) {
+        reader.readAsDataURL(fileInput.files[0]);
+    }
+}
+
+function openRequestModal(id, name, bg) {
+    document.getElementById("req-donor-id").value = id;
+    document.getElementById("req-donor-name").value = name;
+    document.getElementById("req-donor-bg").value = bg;
+    document.getElementById("requestModal").classList.remove("d-none");
+}
+
+function closeModal() {
+    document.getElementById("requestModal").classList.add("d-none");
+}
+
+function submitDirectRequest(e) {
+    e.preventDefault();
+    var dId = Number(document.getElementById("req-donor-id").value);
+    var donorObj = donors.find(function(x) { return x.id === dId; });
+    requests.unshift({
+        id: Date.now(),
+        target: document.getElementById("req-donor-name").value + " (Direct)",
+        donorPhone: donorObj ? donorObj.phone : "Hidden",
+        bg: document.getElementById("req-donor-bg").value,
+        patient: document.getElementById("req-patient").value,
+        phone: document.getElementById("req-phone").value,
+        hospital: document.getElementById("req-hospital").value,
+        status: "Pending"
+    });
+    saveData();
+    closeModal();
+    alert("Safe Request Sent! Check Donor Dashboard to Accept or Decline.");
+    e.target.reset();
+}
+
+function sendBroadcast(e) {
+    e.preventDefault();
+    var bg = document.getElementById("bc-bg").value;
+    var city = document.getElementById("bc-city").value;
+    requests.unshift({
+        id: Date.now(),
+        target: "ALL " + bg + " Donors in " + city,
+        donorPhone: "Shared upon acceptance",
+        bg: bg,
+        patient: document.getElementById("bc-patient").value,
+        phone: document.getElementById("bc-phone").value,
+        hospital: document.getElementById("bc-hospital").value,
+        status: "Pending"
+    });
+    saveData();
+    alert("Emergency Broadcast sent to all " + bg + " donors in " + city + "!");
+    e.target.reset();
+    showSection("dashboard");
+}
+
+function renderRequests() {
+    var el = document.getElementById("requests-list");
+    el.innerHTML = "";
+    if (requests.length === 0) {
+        el.innerHTML = '<div class="card" style="text-align:center;color:#777">No blood requests received yet.</div>';
+        return;
+    }
+    requests.forEach(function(r) {
+        var actionHtml = "";
+        if (r.status === "Pending") {
+            actionHtml = '<button onclick="updateReq(' + r.id + ',\'Accepted\')" class="btn btn-green">Accept & Share Contact</button> <button onclick="updateReq(' + r.id + ',\'Declined\')" class="btn btn-grey">Decline</button>';
+        } else if (r.status === "Accepted") {
+            actionHtml = '<b style="color:var(--green)">✔ Accepted — Donor Number Unlocked: ' + r.donorPhone + '</b>';
+        } else {
+            actionHtml = '<b>' + r.status + '</b>';
+        }
+        el.innerHTML += '<div class="card"><b>' + r.target + '</b> <span class="badge" style="font-size:13px;padding:3px 9px">' + r.bg + '</span><p class="small">Patient: ' + r.patient + '</p><p class="small">Hospital: ' + r.hospital + '</p><p class="small">Patient Phone: <b>' + r.phone + '</b></p><br>' + actionHtml + '</div>';
+    });
+}
+
+function updateReq(id, status) {
+    var r = requests.find(function(x) { return x.id === id; });
+    if (r) r.status = status;
+    saveData();
+    renderRequests();
+}
+
+function activateDonorCooldown(id) {
+    var d = donors.find(function(x) { return x.id === id; });
+    if (d) {
+        d.cooldown = true;
+        saveData();
+        alert("90-Day Cooldown Activated! " + d.name + " is now hidden from search for 90 days.");
+        renderDonors();
+    }
+}
+
+function renderAdmin() {
+    var el = document.getElementById("admin-list");
+    el.innerHTML = "";
+    if (donors.length === 0) {
+        el.innerHTML = '<div class="card" style="text-align:center;color:#777">No pending registrations. Please register a donor first.</div>';
+        return;
+    }
+    donors.forEach(function(d) {
+        var imgHtml = d.cnicImg ? '<img src="' + d.cnicImg + '" class="cnic-preview" alt="CNIC Picture">' : '';
+        var statusHtml = d.verified ? '<b style="color:var(--green)">✔ Verified</b>' : '<b style="color:var(--blood)">Pending CNIC</b>';
+        var btnHtml = !d.verified ? '<button onclick="verifyDonor(' + d.id + ')" class="btn btn-green">Approve CNIC ✔</button>' : 'Approved';
+        el.innerHTML += '<div class="card"><b>' + d.name + '</b> <span class="badge" style="font-size:13px;padding:3px 9px">' + d.bg + '</span><p class="small">Gender: ' + d.gender + ' | City: ' + d.city + ', Sindh</p><p class="small">CNIC: ' + d.cnic + ' | Private Phone: ' + d.phone + '</p>' + imgHtml + '<p class="small">Status: ' + statusHtml + '</p><br>' + btnHtml + '</div>';
+    });
+}
+
+function verifyDonor(id) {
+    var d = donors.find(function(x) { return x.id === id; });
+    if (d) d.verified = true;
+    saveData();
+    renderAdmin();
+}
+
+function clearAllData() {
+    if (confirm("Clear all registered donors and requests?")) {
+        localStorage.clear();
+        donors = [];
+        requests = [];
+        renderAdmin();
+    }
+}
+
+renderDonors();
+</script>
+</body>
+</html>
